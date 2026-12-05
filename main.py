@@ -15,10 +15,17 @@ import os
 TEXT = "One star. My human stole my sunny chair, ignored me through six video calls, then typed over my purrs. The keyboard is mine now."
 
 
-def write_entry_file(text: str, output_dir: str) -> str:
-    """Write one review text to entry.txt inside output_dir; return the path."""
+def validate_entry_text(text: str) -> None:
+    """Check the entry text is non-blank and at most 130 characters."""
     if not text.strip():
         raise SystemExit("entry text must not be blank")
+    if len(text) > 130:
+        raise SystemExit("entry text must be at most 130 characters")
+
+
+def write_review_file(text: str, output_dir: str) -> str:
+    """Write one review text to entry.txt inside output_dir; return the path."""
+    validate_entry_text(text)
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -28,7 +35,7 @@ def write_entry_file(text: str, output_dir: str) -> str:
 
 def main() -> None:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    write_entry_file(TEXT, output_dir)
+    write_review_file(TEXT, output_dir)
 
 
 if __name__ == "__main__":
